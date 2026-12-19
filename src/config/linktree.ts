@@ -320,11 +320,19 @@ export type ClassMaterialLink = {
 };
 
 export const classMaterialsIntro =
-  "영어Ⅱ 수업에서 쓰는 웹앱 학습지와 사고 실험실입니다. 눌러서 바로 풀어 볼 수 있어요.";
+  "수업에서 쓰는 웹앱 학습지와 실습실입니다. 눌러서 바로 풀어 볼 수 있어요.";
 
 const L4_APPS = "https://irenechey820712-star.github.io/l4-what-if-webapps/";
 
 export const classMaterialLinks: ClassMaterialLink[] = [
+  {
+    id: "code-maze-lab",
+    group: "코딩 · Code Maze Lab",
+    category: "실습실",
+    title: "처음 만나는 코딩: 루미의 첫번째 모험",
+    summary: "명령어 카드를 놓아 루미를 움직이며 순서, 함수, 반복, 조건을 배우는 10차시 코딩 실습실. 다 하면 CODE MAZE LAB 2.0(함수로 미로 탈출)으로 이어져요.",
+    href: "https://irenechey820712-star.github.io/code-maze-lab/"
+  },
   {
     id: "l4-hub",
     group: "영어Ⅱ Lesson 4 · What-If Science",
