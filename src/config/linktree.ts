@@ -323,6 +323,7 @@ export const classMaterialsIntro =
   "수업에서 쓰는 웹앱 학습지와 실습실입니다. 눌러서 바로 풀어 볼 수 있어요.";
 
 const L4_APPS = "https://irenechey820712-star.github.io/l4-what-if-webapps/";
+const CODE_MAZE_LAB = "https://irenechey820712-star.github.io/code-maze-lab/";
 
 export const classMaterialLinks: ClassMaterialLink[] = [
   {
@@ -331,7 +332,47 @@ export const classMaterialLinks: ClassMaterialLink[] = [
     category: "실습실",
     title: "처음 만나는 코딩: 루미의 첫번째 모험",
     summary: "명령어 카드를 놓아 루미를 움직이며 순서, 함수, 반복, 조건을 배우는 10차시 코딩 실습실. 다 하면 CODE MAZE LAB 2.0(함수로 미로 탈출)으로 이어져요.",
-    href: "https://irenechey820712-star.github.io/code-maze-lab/"
+    href: CODE_MAZE_LAB
+  },
+  {
+    id: "code-maze-mission-cards",
+    group: "코딩 · Code Maze Lab",
+    category: "카드",
+    title: "코딩 배우기 1 미션 카드",
+    summary: "Swift Playground '코딩 배우기 1'의 명령, 함수, for 반복문, 조건문을 4차시로 나눈 미션 카드. 기본 미션과 심화 미션이 함께 있어요.",
+    href: `${CODE_MAZE_LAB}materials/mission-cards.html`
+  },
+  {
+    id: "code-maze-paper",
+    group: "코딩 · Code Maze Lab",
+    category: "활동지",
+    title: "코딩 배우기 1 종이 활동지",
+    summary: "기기가 모자라거나 인터넷이 끊겼을 때 짝 코딩과 언플러그드 활동으로 코드를 손으로 따라가는 종이 활동지.",
+    href: `${CODE_MAZE_LAB}materials/paper-worksheet.html`
+  },
+  {
+    id: "code-maze-paper-advanced",
+    group: "코딩 · Code Maze Lab",
+    category: "활동지",
+    title: "코딩 배우기 1 심화 종이 활동지",
+    summary: "포털, 함수 안의 함수, 함수와 반복 섞기, 조건문 갈림길을 종이 판에서 따라가고 고쳐 봐요.",
+    href: `${CODE_MAZE_LAB}materials/paper-worksheet-advanced.html`
+  },
+  {
+    id: "code-maze-workbook",
+    group: "코딩 · Code Maze Lab",
+    category: "워크북",
+    title: "Code Maze Lab 8차시 코딩 워크북",
+    summary: "PRIMM(예측, 실행, 탐구, 수정, 창작) 흐름으로 명령부터 나만의 미로까지 이어지는 8차시 워크북.",
+    href: `${CODE_MAZE_LAB}materials/workbook-8.html`
+  },
+  {
+    id: "code-maze-beyond",
+    group: "코딩 · Code Maze Lab",
+    category: "프로젝트",
+    title: "Beyond Coding 창작 프로젝트",
+    summary: "스마트 도시, 화성 탐사, 동물 구조, 보드게임, 첫 앱 중 하나를 골라 기획하고 설계하고 테스트하는 9~10차시 창작 프로젝트.",
+    href: `${CODE_MAZE_LAB}materials/beyond-coding.html`
   },
   {
     id: "l4-hub",
