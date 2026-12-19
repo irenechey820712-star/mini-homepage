@@ -915,6 +915,84 @@ body.lt-intro-open {
   color: #999;
 }
 
+/* 수업자료 탭: box 로 묶은 학습지를 네모 상자 안 2칸 격자로 보여줍니다. */
+.cy-material-box {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1.5px solid #CDBDF0;
+  border-radius: 10px;
+  background: #F8F4FE;
+}
+.cy-material-box-head {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #5B4699;
+  margin: 0 2px 8px;
+}
+.cy-material-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+/* 홀수 개면 마지막 칸이 한 줄을 다 씁니다. */
+.cy-material-grid > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.cy-material-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  background: #fff;
+  border: 1px solid #E2D8F6;
+  border-radius: 8px;
+  color: #555;
+  font-size: 0.8rem;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease-out, border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+.cy-material-tile:hover {
+  border-color: #B7A6DE;
+  box-shadow: 0 2px 6px rgba(123, 95, 190, 0.12);
+}
+.cy-material-tile:hover .cy-material-title {
+  color: #ff6600;
+  text-decoration: underline;
+}
+.cy-material-tile:active {
+  transform: scale(0.97);
+  transition-duration: 60ms;
+}
+.cy-material-tile:focus-visible {
+  outline: 2px solid #7B5FBE;
+  outline-offset: 2px;
+}
+.cy-material-title {
+  font-weight: bold;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.cy-material-summary {
+  font-size: 0.7rem;
+  color: #888;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cy-material-tile,
+  .cy-material-tile:active {
+    transition: none;
+    transform: none;
+  }
+}
+
 /* 사진첩 — 격자(그리드) 배치 */
 .cy-photo-grid {
   list-style: none;

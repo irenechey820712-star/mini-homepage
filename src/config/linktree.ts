@@ -309,10 +309,12 @@ export const bangladeshTrainingLinks: BdTrainingLink[] = [
 ];
 
 /* 수업자료 탭입니다. 수업에 쓰는 웹앱과 학습지 링크를 여기에 추가하세요.
-   group 이 같은 항목끼리 묶여서 나옵니다. */
+   group 이 같은 항목끼리 묶여서 나옵니다.
+   box 를 적은 항목은 묶음 안에서 네모 상자 하나에 2칸 격자로 모여 나옵니다(설명은 짧게 쓰세요). */
 export type ClassMaterialLink = {
   id: string;
   group: string;
+  box?: string;
   category: string;
   title: string;
   summary?: string;
@@ -337,41 +339,46 @@ export const classMaterialLinks: ClassMaterialLink[] = [
   {
     id: "code-maze-mission-cards",
     group: "코딩 · Code Maze Lab",
+    box: "코딩 학습지",
     category: "카드",
     title: "코딩 배우기 1 미션 카드",
-    summary: "Swift Playground '코딩 배우기 1'의 명령, 함수, for 반복문, 조건문을 4차시로 나눈 미션 카드. 기본 미션과 심화 미션이 함께 있어요.",
+    summary: "명령, 함수, 반복, 조건 4차시. 기본과 심화 미션.",
     href: `${CODE_MAZE_LAB}materials/mission-cards.html`
   },
   {
     id: "code-maze-paper",
     group: "코딩 · Code Maze Lab",
+    box: "코딩 학습지",
     category: "활동지",
     title: "코딩 배우기 1 종이 활동지",
-    summary: "기기가 모자라거나 인터넷이 끊겼을 때 짝 코딩과 언플러그드 활동으로 코드를 손으로 따라가는 종이 활동지.",
+    summary: "기기나 인터넷이 없을 때 짝 코딩, 언플러그드.",
     href: `${CODE_MAZE_LAB}materials/paper-worksheet.html`
   },
   {
     id: "code-maze-paper-advanced",
     group: "코딩 · Code Maze Lab",
+    box: "코딩 학습지",
     category: "활동지",
     title: "코딩 배우기 1 심화 종이 활동지",
-    summary: "포털, 함수 안의 함수, 함수와 반복 섞기, 조건문 갈림길을 종이 판에서 따라가고 고쳐 봐요.",
+    summary: "포털, 함수 속 함수, 반복, 조건 갈림길.",
     href: `${CODE_MAZE_LAB}materials/paper-worksheet-advanced.html`
   },
   {
     id: "code-maze-workbook",
     group: "코딩 · Code Maze Lab",
+    box: "코딩 학습지",
     category: "워크북",
     title: "Code Maze Lab 8차시 코딩 워크북",
-    summary: "PRIMM(예측, 실행, 탐구, 수정, 창작) 흐름으로 명령부터 나만의 미로까지 이어지는 8차시 워크북.",
+    summary: "PRIMM 흐름으로 명령부터 나만의 미로까지.",
     href: `${CODE_MAZE_LAB}materials/workbook-8.html`
   },
   {
     id: "code-maze-beyond",
     group: "코딩 · Code Maze Lab",
+    box: "코딩 학습지",
     category: "프로젝트",
     title: "Beyond Coding 창작 프로젝트",
-    summary: "스마트 도시, 화성 탐사, 동물 구조, 보드게임, 첫 앱 중 하나를 골라 기획하고 설계하고 테스트하는 9~10차시 창작 프로젝트.",
+    summary: "주제 5가지 중 하나를 골라 기획, 설계, 테스트하는 9~10차시 창작 활동.",
     href: `${CODE_MAZE_LAB}materials/beyond-coding.html`
   },
   {

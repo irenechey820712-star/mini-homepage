@@ -1317,6 +1317,19 @@ function BangladeshTab() {
   );
 }
 
+/* 묶음 안의 항목을 순서대로 나눕니다. box 가 없는 항목은 이어지는 것끼리 목록 하나로,
+   box 가 같은 항목은 처음 나온 자리에 상자 하나로 모읍니다. */
+function splitByBox(items: typeof classMaterialLinks) {
+  const segments: { box?: string; items: typeof classMaterialLinks }[] = [];
+  for (const link of items) {
+    const last = segments[segments.length - 1];
+    const target = link.box ? segments.find(s => s.box === link.box) : last && !last.box ? last : undefined;
+    if (target) target.items.push(link);
+    else segments.push({ box: link.box, items: [link] });
+  }
+  return segments;
+}
+
 /* 수업자료 탭: 수업용 웹앱·학습지 링크를 묶음별로 보여줍니다. (linktree.ts 의 classMaterialLinks) */
 function ClassMaterialsTab() {
   const groups = classMaterialLinks.reduce<{ name: string; items: typeof classMaterialLinks }[]>((acc, link) => {
@@ -1335,21 +1348,43 @@ function ClassMaterialsTab() {
         groups.map(group => (
           <div key={group.name} style={{ marginBottom: 14 }}>
             <div className="cy-section-title" style={{ fontSize: "0.95em" }}>{group.name}</div>
-            <ul className="cy-board-list">
-              {group.items.map(link => (
-                <li key={link.id} className="cy-board-item">
-                  <a className="cy-board-link" href={link.href} target="_blank" rel="noopener noreferrer">
-                    <span className="cy-board-text">
-                      <span className="cy-board-head">
-                        <span className="cy-board-category">{link.category}</span>
-                        <span className="cy-board-title">{link.title}</span>
-                      </span>
-                      {link.summary ? <span className="cy-board-summary">{link.summary}</span> : null}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {splitByBox(group.items).map(seg =>
+              seg.box ? (
+                <section key={seg.box} className="cy-material-box" aria-label={seg.box}>
+                  <div className="cy-material-box-head">
+                    {seg.box}
+                    <span className="cy-sub-text">{seg.items.length}종</span>
+                  </div>
+                  <ul className="cy-material-grid">
+                    {seg.items.map(link => (
+                      <li key={link.id}>
+                        <a className="cy-material-tile" href={link.href} target="_blank" rel="noopener noreferrer">
+                          <span className="cy-board-category">{link.category}</span>
+                          <span className="cy-material-title">{link.title}</span>
+                          {link.summary ? <span className="cy-material-summary">{link.summary}</span> : null}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : (
+                <ul key={seg.items[0].id} className="cy-board-list">
+                  {seg.items.map(link => (
+                    <li key={link.id} className="cy-board-item">
+                      <a className="cy-board-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                        <span className="cy-board-text">
+                          <span className="cy-board-head">
+                            <span className="cy-board-category">{link.category}</span>
+                            <span className="cy-board-title">{link.title}</span>
+                          </span>
+                          {link.summary ? <span className="cy-board-summary">{link.summary}</span> : null}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )
+            )}
           </div>
         ))
       )}
