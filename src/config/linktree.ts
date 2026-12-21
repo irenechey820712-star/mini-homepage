@@ -337,6 +337,14 @@ export const classMaterialLinks: ClassMaterialLink[] = [
     href: CODE_MAZE_LAB
   },
   {
+    id: "code-maze-slides",
+    group: "Code Maze Lab · 루미의 코딩 모험",
+    category: "발표",
+    title: "Code Maze Lab 앱 소개 슬라이드",
+    summary: "웹 실습실 2종과 학습지 5종을 소개하는 12장 슬라이드. 브라우저에서 바로 넘겨 보고, 앱 첫 화면 맨 아래에서 PPTM 파일도 내려받을 수 있어요.",
+    href: `${CODE_MAZE_LAB}slides/`
+  },
+  {
     id: "code-maze-mission-cards",
     group: "Code Maze Lab · 루미의 코딩 모험",
     box: "코딩 학습지",
