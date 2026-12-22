@@ -465,6 +465,12 @@ export type PhotoItem = {
 
 export const photos: PhotoItem[] = [
   {
+    id: "reel-csat-grammar",
+    name: "수능 어법 핵심 패턴 소개 영상",
+    src: "/assets/media/reel-csat-grammar.jpg",
+    video: "/assets/media/reel-csat-grammar.mp4"
+  },
+  {
     id: "reel-saeteuk-tips",
     name: "영어 세특 작성 팁 소개 영상",
     src: "/assets/media/reel-saeteuk-tips.jpg",
