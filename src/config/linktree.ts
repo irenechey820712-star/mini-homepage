@@ -412,6 +412,14 @@ export const classMaterialLinks: ClassMaterialLink[] = [
     href: "https://irenechey820712-star.github.io/grow-glow-cake/?room=b0c19165275344"
   },
   {
+    id: "csat34-negation-detective",
+    group: "수능 영어 34번 · NEGATION DETECTIVE",
+    category: "탐구",
+    title: "부정 범위 탐정 (수능 영어 34번)",
+    summary: "부정어의 개수가 아니라 무엇을 부정하는지 찾는 5단계 미션이에요. 일부러 틀리게 쓴 AI 해설을 근거로 고쳐 쓰고, 수능형 지문 6개로 연습해요.",
+    href: "https://irenechey820712-star.github.io/csat34-negation-detective/"
+  },
+  {
     id: "l4-hub",
     group: "영어Ⅱ Lesson 4 · What-If Science",
     category: "모음",
