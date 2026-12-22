@@ -1516,6 +1516,11 @@ function PhotoUploadForm() {
   );
 }
 
+/* profile.mediaVideosOnly 가 true 이면 Media 탭에 영상만 보여 줍니다.
+   사진과 방문자가 올린 사진, 사진 올리기 칸은 숨깁니다(저장된 사진은 그대로 남습니다). */
+const mediaVideosOnly = profile.mediaVideosOnly === true;
+const shownPhotos = mediaVideosOnly ? photos.filter(p => p.video) : photos;
+
 type PhotoView = { key: string; name: string; src: string; video: string | null; remoteId: string | null };
 
 function PhotoTab({ onMediaPlay }: { onMediaPlay?: () => void }) {
@@ -1527,14 +1532,14 @@ function PhotoTab({ onMediaPlay }: { onMediaPlay?: () => void }) {
   const remoteCountRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!isPhotoUploadEnabled) return;
+    if (!isPhotoUploadEnabled || mediaVideosOnly) return;
     return subscribePhotos(30, setRemote, () => setFailed(true));
   }, []);
 
-  const live = isPhotoUploadEnabled && !failed;
+  const live = isPhotoUploadEnabled && !failed && !mediaVideosOnly;
 
   const items = useMemo<PhotoView[]>(() => {
-    const staticOnes: PhotoView[] = photos.map(p => ({
+    const staticOnes: PhotoView[] = shownPhotos.map(p => ({
       key: `static-${p.id}`,
       name: p.name,
       src: asset(p.src),
@@ -1554,12 +1559,12 @@ function PhotoTab({ onMediaPlay }: { onMediaPlay?: () => void }) {
   const total = items.length;
 
   /* 새 사진이 올라오면(목록이 늘어나면) 그 사진을 크게 열어 바로 확인시켜 줍니다.
-     방문자가 올린 사진은 최신순이라 기본 사진 바로 뒤(photos.length 번째)에 들어갑니다.
+     방문자가 올린 사진은 최신순이라 기본 사진 바로 뒤(shownPhotos.length 번째)에 들어갑니다.
      기본 사진이나 영상을 크게 보고 있으면(영상 재생 중 등) 그대로 둡니다. 그 칸은 자리가 바뀌지 않습니다. */
   useEffect(() => {
     if (remote === null) return;
     if (remoteCountRef.current !== null && remote.length > remoteCountRef.current) {
-      setOpenIndex(i => (i !== null && i < photos.length ? i : photos.length));
+      setOpenIndex(i => (i !== null && i < shownPhotos.length ? i : shownPhotos.length));
     }
     remoteCountRef.current = remote.length;
   }, [remote]);
@@ -1589,7 +1594,7 @@ function PhotoTab({ onMediaPlay }: { onMediaPlay?: () => void }) {
 
   return (
     <div className="cy-content-box">
-      <SectionTitle title={profile.photoLabel} sub={`${profile.photoSubtitlePrefix} ${total}컷`} />
+      <SectionTitle title={profile.photoLabel} sub={mediaVideosOnly ? `영상 ${total}편` : `${profile.photoSubtitlePrefix} ${total}컷`} />
 
       {live && remote === null ? <div className="cy-gb-loading">사진을 불러오는 중…</div> : null}
 
@@ -1674,7 +1679,7 @@ function PhotoTab({ onMediaPlay }: { onMediaPlay?: () => void }) {
         </div>
       )}
 
-      {isPhotoUploadEnabled ? (
+      {mediaVideosOnly ? null : isPhotoUploadEnabled ? (
         <PhotoUploadForm />
       ) : (
         <div className="cy-empty-box">사진 올리기는 준비 중입니다.</div>

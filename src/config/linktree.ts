@@ -16,6 +16,9 @@ export const profile = {
   boardEmptyText: "아직 올린 글이 없습니다.",
   photoLabel: "Media",
   photoSubtitlePrefix: "사진·영상",
+  /* true 이면 Media 탭에 영상만 보입니다. 사진, 방문자가 올린 사진, 사진 올리기 칸은 숨깁니다(지우지는 않음).
+     다시 사진도 보이게 하려면 false 로 바꾸세요. */
+  mediaVideosOnly: true,
   /* 오른쪽 위, 옛날 싸이월드 주소창을 흉내 낸 문구입니다. */
   displayUrl: "ilring.lab"
 };
