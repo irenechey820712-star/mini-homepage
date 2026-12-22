@@ -465,6 +465,12 @@ export type PhotoItem = {
 
 export const photos: PhotoItem[] = [
   {
+    id: "reel-saeteuk-tips",
+    name: "영어 세특 작성 팁 소개 영상",
+    src: "/assets/media/reel-saeteuk-tips.jpg",
+    video: "/assets/media/reel-saeteuk-tips.mp4"
+  },
+  {
     id: "reel-passage-blueprint",
     name: "지문 설계도 디테일 소개 영상",
     src: "/assets/media/reel-passage-blueprint.jpg",
