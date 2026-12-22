@@ -14,8 +14,8 @@ export const profile = {
   boardLabel: "게시판",
   boardSubtitle: "앱과 활동 기록",
   boardEmptyText: "아직 올린 글이 없습니다.",
-  photoLabel: "사진첩",
-  photoSubtitlePrefix: "사진",
+  photoLabel: "Media",
+  photoSubtitlePrefix: "사진·영상",
   /* 오른쪽 위, 옛날 싸이월드 주소창을 흉내 낸 문구입니다. */
   displayUrl: "ilring.lab"
 };
@@ -398,6 +398,14 @@ export const classMaterialLinks: ClassMaterialLink[] = [
     href: "https://share.gemini.google/HI4w9nnILn2K"
   },
   {
+    id: "grow-glow-cake",
+    group: "GROW & GLOW · 우리의 성취 케이크",
+    category: "함께 축하",
+    title: "우리의 성취 케이크 (체리 리본 케이크 방)",
+    summary: "성취 한 줄을 적으면 케이크에 손글씨 깃발이 꽂혀요. 같은 방 링크로 들어온 사람끼리 깃발을 실시간으로 함께 봐요.",
+    href: "https://irenechey820712-star.github.io/grow-glow-cake/?room=b0c19165275344"
+  },
+  {
     id: "l4-hub",
     group: "영어Ⅱ Lesson 4 · What-If Science",
     category: "모음",
@@ -431,15 +439,35 @@ export const classMaterialLinks: ClassMaterialLink[] = [
   }
 ];
 
-/* 사진첩 탭입니다. 아래 목록은 기본으로 보이는 사진이고,
-   방문자가 올린 사진은 Firebase(Firestore)에 저장되어 이 목록 뒤에 함께 나옵니다. */
+/* Media 탭(옛 사진첩)입니다. 아래 목록은 기본으로 보이는 사진과 영상이고,
+   방문자가 올린 사진은 Firebase(Firestore)에 저장되어 이 목록 뒤에 함께 나옵니다.
+   영상은 video 에 mp4 경로를, src 에는 표지 이미지를 적습니다. 표지를 누르면 영상이 열려요. */
 export type PhotoItem = {
   id: string;
   name: string;
   src: string;
+  video?: string;
 };
 
 export const photos: PhotoItem[] = [
+  {
+    id: "reel-grow-glow-cake",
+    name: "성취 케이크 시연 영상 (가상 연구생)",
+    src: "/assets/media/reel-grow-glow-cake.jpg",
+    video: "/assets/media/reel-grow-glow-cake.mp4"
+  },
+  {
+    id: "reel-code-maze",
+    name: "루미의 코딩 모험 시연 영상 (가상 학생)",
+    src: "/assets/media/reel-code-maze.jpg",
+    video: "/assets/media/reel-code-maze.mp4"
+  },
+  {
+    id: "reel-ai-english",
+    name: "AI 영어 말하기 시연 영상 (가상 학생)",
+    src: "/assets/media/reel-ai-english.jpg",
+    video: "/assets/media/reel-ai-english.mp4"
+  },
   { id: "photo-1", name: "아이링쌤의 데이터실험실", src: "/assets/photo.png" },
   { id: "photo-2", name: "아이링쌤의 데이터실험실 2", src: "/assets/photo2.png" }
 ];

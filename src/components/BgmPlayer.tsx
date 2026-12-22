@@ -5,8 +5,9 @@ import { bgmTracks } from "@/config/linktree";
 import { PLAYER_STATE, loadYouTubeApi, type YouTubePlayer } from "@/lib/youtube";
 
 /* 인트로 버튼을 누르는 순간 재생을 시작하려고 부모에게 start 를 넘겨줍니다.
-   브라우저는 클릭 같은 사용자 동작 안에서만 소리 나는 재생을 허용합니다. */
-export type BgmHandle = { start: () => void };
+   브라우저는 클릭 같은 사용자 동작 안에서만 소리 나는 재생을 허용합니다.
+   pause 는 Media 탭에서 영상을 틀 때 BGM 과 소리가 겹치지 않게 멈추는 데 씁니다. */
+export type BgmHandle = { start: () => void; pause: () => void };
 
 const DEFAULT_VOLUME = 40;
 /* 재생을 걸어 놓고 이만큼 지켜봐도 실제로 재생되지 않으면 막힌 것으로 봅니다.
@@ -156,7 +157,16 @@ export default function BgmPlayer({ ref }: { ref?: React.Ref<BgmHandle> }) {
     watchForBlock();
   }, [watchForBlock]);
 
-  useImperativeHandle(ref, () => ({ start }), [start]);
+  const pause = useCallback(() => {
+    wantsPlayRef.current = false;
+    if (blockTimerRef.current !== null) window.clearInterval(blockTimerRef.current);
+    blockTimerRef.current = null;
+    /* 유튜브 플레이어가 아직 준비 전이면 pauseVideo 가 없습니다. 그때는 위에서 재생 예약만 지웁니다. */
+    const player = playerRef.current;
+    if (player && typeof player.pauseVideo === "function") player.pauseVideo();
+  }, []);
+
+  useImperativeHandle(ref, () => ({ start, pause }), [start, pause]);
 
   const toggle = () => {
     const player = playerRef.current;

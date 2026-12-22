@@ -1516,9 +1516,9 @@ function PhotoUploadForm() {
   );
 }
 
-type PhotoView = { key: string; name: string; src: string; remoteId: string | null };
+type PhotoView = { key: string; name: string; src: string; video: string | null; remoteId: string | null };
 
-function PhotoTab() {
+function PhotoTab({ onMediaPlay }: { onMediaPlay?: () => void }) {
   const { editing, owner } = useSiteEditor();
   const [remote, setRemote] = useState<RemotePhoto[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -1538,12 +1538,14 @@ function PhotoTab() {
       key: `static-${p.id}`,
       name: p.name,
       src: asset(p.src),
+      video: p.video ? asset(p.video) : null,
       remoteId: null
     }));
     const remoteOnes: PhotoView[] = (live && remote ? remote : []).map(p => ({
       key: `remote-${p.id}`,
       name: p.name || "방문자가 올린 사진",
       src: p.image,
+      video: null,
       remoteId: p.id
     }));
     return [...staticOnes, ...remoteOnes];
@@ -1552,11 +1554,12 @@ function PhotoTab() {
   const total = items.length;
 
   /* 새 사진이 올라오면(목록이 늘어나면) 그 사진을 크게 열어 바로 확인시켜 줍니다.
-     방문자가 올린 사진은 최신순이라 기본 사진 바로 뒤(photos.length 번째)에 들어갑니다. */
+     방문자가 올린 사진은 최신순이라 기본 사진 바로 뒤(photos.length 번째)에 들어갑니다.
+     기본 사진이나 영상을 크게 보고 있으면(영상 재생 중 등) 그대로 둡니다. 그 칸은 자리가 바뀌지 않습니다. */
   useEffect(() => {
     if (remote === null) return;
     if (remoteCountRef.current !== null && remote.length > remoteCountRef.current) {
-      setOpenIndex(photos.length);
+      setOpenIndex(i => (i !== null && i < photos.length ? i : photos.length));
     }
     remoteCountRef.current = remote.length;
   }, [remote]);
@@ -1598,15 +1601,20 @@ function PhotoTab() {
                 type="button"
                 className="cy-photo-thumb"
                 onClick={() => setOpenIndex(i)}
-                aria-label={`${photo.name} 크게 보기`}
+                aria-label={`${photo.name} ${photo.video ? "영상 보기" : "크게 보기"}`}
               >
                 <img src={photo.src} alt={photo.name} loading="lazy" />
+                {photo.video ? (
+                  <span className="cy-photo-play" aria-hidden="true">
+                    {"▶︎"}
+                  </span>
+                ) : null}
               </button>
             </li>
           ))}
         </ul>
       ) : (
-        <div className="cy-empty-box">아직 사진이 없어요.</div>
+        <div className="cy-empty-box">아직 사진이나 영상이 없어요.</div>
       )}
 
       {open && (
@@ -1625,7 +1633,20 @@ function PhotoTab() {
             >
               ✕
             </button>
-            <img src={open.src} alt={open.name} />
+            {open.video ? (
+              <video
+                key={open.key}
+                src={open.video}
+                poster={open.src}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={open.name}
+                onPlay={onMediaPlay}
+              />
+            ) : (
+              <img src={open.src} alt={open.name} />
+            )}
             <div className="cy-photo-lightbox-caption">
               <span className="cy-photo-name">{open.name}</span>
               <span className="cy-photo-count">
@@ -1634,10 +1655,10 @@ function PhotoTab() {
             </div>
             {total > 1 && (
               <div className="cy-photo-lightbox-nav">
-                <button type="button" onClick={() => step(-1)} aria-label="이전 사진">
+                <button type="button" onClick={() => step(-1)} aria-label="이전 항목">
                   ‹ 이전
                 </button>
-                <button type="button" onClick={() => step(1)} aria-label="다음 사진">
+                <button type="button" onClick={() => step(1)} aria-label="다음 항목">
                   다음 ›
                 </button>
               </div>
@@ -1774,7 +1795,7 @@ function LinkTreeInner() {
                 {activeTab === "story" && <StoryTab />}
                 {activeTab === "board" && <BoardTab />}
                 {activeTab === "materials" && <ClassMaterialsTab />}
-                {activeTab === "photo" && <PhotoTab />}
+                {activeTab === "photo" && <PhotoTab onMediaPlay={() => bgmRef.current?.pause()} />}
                 {activeTab === "guestbook" && <GuestbookTab />}
                 {activeTab === "gratitude" && <GratitudeTab />}
                 {activeTab === "bangladesh" && <BangladeshTab />}

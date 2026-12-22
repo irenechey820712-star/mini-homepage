@@ -1007,6 +1007,7 @@ body.lt-intro-open {
   padding: 0;
 }
 .cy-photo-thumb {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -1027,6 +1028,26 @@ body.lt-intro-open {
   display: block;
   object-fit: cover;
   border-radius: 2px;
+}
+/* 영상 항목 표지 위의 재생 표시 */
+.cy-photo-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: #fff;
+  background: rgba(40, 30, 55, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  pointer-events: none;
 }
 .cy-photo-item {
   display: flex;
@@ -1129,6 +1150,15 @@ body.lt-intro-open {
   height: auto;
   max-height: 62vh;
   object-fit: contain;
+  border-radius: 4px;
+}
+.cy-photo-lightbox-inner > video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+  background: #1d1530;
   border-radius: 4px;
 }
 .cy-photo-lightbox-close {
