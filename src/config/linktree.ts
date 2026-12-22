@@ -390,6 +390,14 @@ export const classMaterialLinks: ClassMaterialLink[] = [
     href: `${CODE_MAZE_LAB}materials/beyond-coding.html`
   },
   {
+    id: "ai-english-tutor",
+    group: "AI 영어 말하기 수행평가",
+    category: "평가",
+    title: "AI 영어 말하기 수행평가 (제이슨과 대화)",
+    summary: "AI 튜터 제이슨과 영어로 4번 이상 대화하고 바로 피드백을 받아요. Gemini 캔버스에서 열려요.",
+    href: "https://share.gemini.google/HI4w9nnILn2K"
+  },
+  {
     id: "l4-hub",
     group: "영어Ⅱ Lesson 4 · What-If Science",
     category: "모음",
