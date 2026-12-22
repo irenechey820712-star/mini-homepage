@@ -10,6 +10,12 @@ html, body {
   overflow-x: hidden; /* 프레임에 걸친 하트 장식이 가로 스크롤을 만들지 않게 합니다 */
 }
 
+/* 휴대폰·트랙패드에서 끝까지 스크롤한 뒤 더 당기면 페이지 바깥 바탕이 보입니다.
+   비워 두면 흰색으로 보이므로 배경(.cy-root) 맨 아래 보라색과 맞춥니다. */
+html {
+  background-color: #cdb6ec;
+}
+
 /* 진입 화면이 떠 있는 동안에는 뒤에 깔린 미니홈피가 스크롤되지 않게 막습니다. */
 body.lt-intro-open {
   overflow: hidden;
@@ -182,6 +188,11 @@ body.lt-intro-open {
 .cy-heart-bd2,
 .cy-heart-bd3 {
   filter: drop-shadow(0 14px 24px rgba(0, 70, 45, 0.35));
+}
+/* 크리스마스 리스: 기울이지 않고 초록 그림자만 은은하게 */
+.cy-heart-xmas {
+  transform: none;
+  filter: drop-shadow(0 14px 24px rgba(20, 70, 40, 0.3));
 }
 @media (max-width: 960px) {
   .cy-heart-brush { display: none; }

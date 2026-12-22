@@ -262,12 +262,13 @@ function HeartPopSvg() {
   );
 }
 
-const HEART_STYLES = ["bd", "bd2", "bd3", "pop", "jelly", "brush", "cloud"] as const;
+const HEART_STYLES = ["bd", "bd2", "bd3", "pop", "jelly", "brush", "cloud", "xmas"] as const;
 type HeartStyle = (typeof HEART_STYLES)[number];
 
 function HeartDeco() {
   const { text } = useSiteEditor();
-  const raw = text("heartStyle", "bd");
+  /* 설정 파일의 heartStyleFixed 가 있으면 관리자 모드에서 고른 값보다 먼저 씁니다. */
+  const raw = profile.heartStyleFixed || text("heartStyle", "bd");
   const style: HeartStyle = (HEART_STYLES as readonly string[]).includes(raw) ? (raw as HeartStyle) : "bd";
   return (
     <span className={`cy-heart-brush cy-heart-${style}`} aria-hidden="true">
@@ -283,6 +284,8 @@ function HeartDeco() {
         <img src={asset("/assets/heart-bd2.png")} alt="" />
       ) : style === "bd3" ? (
         <img src={asset("/assets/heart-bd3.png")} alt="" />
+      ) : style === "xmas" ? (
+        <img src={asset("/assets/deco-xmas.webp")} alt="" />
       ) : (
         <HeartPopSvg />
       )}

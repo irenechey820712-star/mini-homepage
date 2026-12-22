@@ -20,6 +20,7 @@ import {
   type OwnerState,
   type SiteContent
 } from "@/lib/firebase";
+import { profile } from "@/config/linktree";
 
 type EditorCtx = {
   ready: boolean;
@@ -149,7 +150,7 @@ export function EditBar() {
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const HEART_STYLES = ["bd", "bd2", "bd3", "pop", "jelly", "brush", "cloud"] as const;
+  const HEART_STYLES = ["bd", "bd2", "bd3", "pop", "jelly", "brush", "cloud", "xmas"] as const;
   const HEART_LABEL: Record<string, string> = {
     bd: "방글라데시",
     bd2: "방글라데시2",
@@ -157,8 +158,11 @@ export function EditBar() {
     pop: "러블리",
     jelly: "젤리",
     brush: "붓터치",
-    cloud: "구름"
+    cloud: "구름",
+    xmas: "크리스마스"
   };
+  /* 설정 파일(linktree.ts)의 heartStyleFixed 로 고정돼 있으면 여기서는 바꿀 수 없습니다. */
+  const fixedHeart = profile.heartStyleFixed;
   const rawHeart = text("heartStyle", "bd");
   const heartStyle = (HEART_STYLES as readonly string[]).includes(rawHeart) ? rawHeart : "bd";
   const toggleHeart = () => {
@@ -225,8 +229,14 @@ export function EditBar() {
             {editing ? "✅ 편집 완료" : "✏️ 편집"}
           </button>
           {editing && (
-            <button type="button" className="cy-editbar-mini" onClick={toggleHeart}>
-              하트: {HEART_LABEL[heartStyle]} ⇄
+            <button
+              type="button"
+              className="cy-editbar-mini"
+              onClick={toggleHeart}
+              disabled={Boolean(fixedHeart)}
+              title={fixedHeart ? "linktree.ts 의 heartStyleFixed 를 빈칸으로 두면 다시 고를 수 있어요" : undefined}
+            >
+              하트: {HEART_LABEL[fixedHeart || heartStyle] ?? fixedHeart} {fixedHeart ? "(설정 고정)" : "⇄"}
             </button>
           )}
           <button type="button" className="cy-editbar-mini" onClick={() => signOutOwner()}>
