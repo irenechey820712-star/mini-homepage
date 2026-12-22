@@ -465,6 +465,12 @@ export type PhotoItem = {
 
 export const photos: PhotoItem[] = [
   {
+    id: "reel-csat34-negation",
+    name: "부정 범위 탐정(수능 영어 34번) 시연 영상 (가상 학생)",
+    src: "/assets/media/reel-csat34-negation.jpg",
+    video: "/assets/media/reel-csat34-negation.mp4"
+  },
+  {
     id: "reel-grow-glow-cake",
     name: "성취 케이크 시연 영상 (가상 연구생)",
     src: "/assets/media/reel-grow-glow-cake.jpg",
