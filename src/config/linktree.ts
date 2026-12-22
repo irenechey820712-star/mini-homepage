@@ -465,6 +465,12 @@ export type PhotoItem = {
 
 export const photos: PhotoItem[] = [
   {
+    id: "reel-csat-worksheets-12",
+    name: "수능 변형 학습지 12종 소개 영상",
+    src: "/assets/media/reel-csat-worksheets-12.jpg",
+    video: "/assets/media/reel-csat-worksheets-12.mp4"
+  },
+  {
     id: "reel-csat34-negation",
     name: "부정 범위 탐정(수능 영어 34번) 시연 영상 (가상 학생)",
     src: "/assets/media/reel-csat34-negation.jpg",
