@@ -66,6 +66,31 @@ body.lt-intro-open {
   animation: lt-intro-card 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
+/* 접속하자마자 보이는 QR 코드. 낮은 화면에서도 버튼까지 한눈에 들어오게 높이에 맞춥니다. */
+.lt-intro-qr {
+  width: clamp(10rem, 38svh, 21rem);
+  margin: 0 auto 1.1rem;
+  padding: 0.4rem 0.4rem 0.7rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 16px 32px -14px rgba(70,58,107,0.6);
+}
+
+.lt-intro-qr img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.lt-intro-qr figcaption {
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
 .lt-intro-title {
   display: block;
   font-family: var(--display);

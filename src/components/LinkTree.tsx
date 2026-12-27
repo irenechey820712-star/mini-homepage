@@ -317,6 +317,10 @@ function IntroOverlay({ onBrowse }: { onBrowse: () => void }) {
     <div className="lt-intro" style={introStyle}>
       <Spiral className="lt-intro-spiral" {...spiralProps} />
       <div className="lt-intro-card">
+        <figure className="lt-intro-qr">
+          <img src={asset("/assets/qr-home.svg")} alt="이 미니홈피 주소로 연결되는 QR코드" />
+          <figcaption>휴대폰 카메라로 찍으면 바로 들어와요</figcaption>
+        </figure>
         <span className="lt-intro-title">{text("introTitle", profile.introTitle)}</span>
         <p className="lt-intro-copy">{text("introDescription", profile.introDescription)}</p>
         <button type="button" className="lt-intro-cta" onClick={onBrowse}>
