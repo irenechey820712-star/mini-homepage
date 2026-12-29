@@ -465,6 +465,18 @@ export type PhotoItem = {
 
 export const photos: PhotoItem[] = [
   {
+    id: "reel-grow-glow-cake-intro",
+    name: "우리들의 성취 케이크 소개 영상",
+    src: "/assets/media/reel-grow-glow-cake-intro.jpg",
+    video: "/assets/media/reel-grow-glow-cake-intro.mp4"
+  },
+  {
+    id: "reel-aiedap-5chasi",
+    name: "AIEDAP 영어 심화 연수 5차시 소개 영상",
+    src: "/assets/media/reel-aiedap-5chasi.jpg",
+    video: "/assets/media/reel-aiedap-5chasi.mp4"
+  },
+  {
     id: "reel-csat-grammar",
     name: "수능 어법 핵심 패턴 소개 영상",
     src: "/assets/media/reel-csat-grammar.jpg",
