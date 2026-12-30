@@ -461,6 +461,8 @@ function HomeTab() {
         <SectionTitle title="What friends say" sub="한마디로 표현한다면~" />
         <GuestbookList />
       </div>
+
+      <a className="cy-archive-link" href={asset("/archive/")}>전체 자료 목록 보기</a>
     </>
   );
 }

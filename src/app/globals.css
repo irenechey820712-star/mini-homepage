@@ -350,6 +350,15 @@ body.lt-intro-open {
 .name-bold { font-weight: bold; font-size: 0.9rem; color: #222; }
 .title-sub { font-size: 0.7rem; color: #666; margin-top: 3px; }
 
+/* 홈 탭 맨 아래, 전체 자료 목록 페이지로 가는 링크입니다. */
+.cy-archive-link {
+  display: block;
+  padding: 8px;
+  font-size: 0.8rem;
+  text-align: center;
+  color: #5b3fa3;
+}
+
 .cy-left-dropdown {
   width: 100%;
 }
