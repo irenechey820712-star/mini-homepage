@@ -465,6 +465,12 @@ export type PhotoItem = {
 
 export const photos: PhotoItem[] = [
   {
+    id: "reel-oasis-donation",
+    name: "국립중앙도서관 OASIS 웹사이트 기증 신청기",
+    src: "/assets/media/reel-oasis-donation.jpg",
+    video: "/assets/media/reel-oasis-donation.mp4"
+  },
+  {
     id: "reel-grow-glow-cake-intro",
     name: "우리들의 성취 케이크 소개 영상",
     src: "/assets/media/reel-grow-glow-cake-intro.jpg",
