@@ -465,6 +465,12 @@ export type PhotoItem = {
 
 export const photos: PhotoItem[] = [
   {
+    id: "reel-emily-chatbot",
+    name: "Emily 영어 챗봇 시연 영상 (예시 대화)",
+    src: "/assets/media/reel-emily-chatbot.jpg",
+    video: "/assets/media/reel-emily-chatbot.mp4"
+  },
+  {
     id: "reel-oasis-donation",
     name: "국립중앙도서관 OASIS 웹사이트 기증 신청기",
     src: "/assets/media/reel-oasis-donation.jpg",
